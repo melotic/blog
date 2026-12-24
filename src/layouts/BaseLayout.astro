@@ -35,8 +35,20 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin-wght-normal.woff2" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/bricolage-grotesque-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/source-serif-4-latin-wght-normal.woff2"
+      crossorigin
+    />
     <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)" />
     <meta property="og:site_name" content={siteName} />
@@ -62,17 +74,37 @@ const ogImage = new URL('/og.png', Astro.site);
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/">melotic<span class="dot">.</span></a>
+        <a class="brand" href="/">
+          melotic<span class="dot">.</span>
+        </a>
         <nav aria-label="Primary">
           <a href="/search/">Search</a>
           <a href="/tags/">Tags</a>
           <a href="/archives/">Archive</a>
           <a href="/rss.xml">RSS</a>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
           </button>
@@ -84,7 +116,9 @@ const ogImage = new URL('/og.png', Astro.site);
     </main>
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <a class="footer-brand" href="/">melotic<span class="dot">.</span></a>
+        <a class="footer-brand" href="/">
+          melotic<span class="dot">.</span>
+        </a>
         <div class="footer-links">
           <a href="https://github.com/melotic">GitHub</a>
           <a href="https://www.linkedin.com/in/justin-perez-a96433165/">LinkedIn</a>
@@ -100,10 +134,14 @@ const ogImage = new URL('/og.png', Astro.site);
         if (!btn) return;
         btn.addEventListener('click', () => {
           const root = document.documentElement;
-          const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          const current =
+            root.dataset.theme ||
+            (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           const next = current === 'dark' ? 'light' : 'dark';
           root.dataset.theme = next;
-          try { localStorage.setItem('theme', next); } catch {}
+          try {
+            localStorage.setItem('theme', next);
+          } catch {}
         });
       })();
     </script>

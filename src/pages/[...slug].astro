@@ -40,7 +40,9 @@ const shareHN = `https://news.ycombinator.com/submitlink?t=${encodeURIComponent(
 >
   <article class="wrap">
     <header class="post-header">
-      <a class="back" href="/archives/">← Archive</a>
+      <a class="back" href="/archives/">
+        ← Archive
+      </a>
       <h1>{post.data.title}</h1>
       <div class="post-meta">
         <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
@@ -49,18 +51,32 @@ const shareHN = `https://news.ycombinator.com/submitlink?t=${encodeURIComponent(
         {post.data.tags.length > 0 && (
           <ul class="tag-row" aria-label="Tags">
             {post.data.tags.map((tag) => (
-              <li><a class="tag" href={`/tags/${tagSlug(tag)}/`}>{tag}</a></li>
+              <li>
+                <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
+                  {tag}
+                </a>
+              </li>
             ))}
           </ul>
         )}
       </div>
       <div class="share-row">
         <span class="strip-label">Share</span>
-        <a class="share-link" href={shareX} target="_blank" rel="noopener noreferrer">X</a>
-        <a class="share-link" href={shareLinkedIn} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="share-link" href={shareReddit} target="_blank" rel="noopener noreferrer">Reddit</a>
-        <a class="share-link" href={shareHN} target="_blank" rel="noopener noreferrer">Hacker News</a>
-        <button class="share-link copy-link" type="button" data-url={permalink}>Copy link</button>
+        <a class="share-link" href={shareX} target="_blank" rel="noopener noreferrer">
+          X
+        </a>
+        <a class="share-link" href={shareLinkedIn} target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+        <a class="share-link" href={shareReddit} target="_blank" rel="noopener noreferrer">
+          Reddit
+        </a>
+        <a class="share-link" href={shareHN} target="_blank" rel="noopener noreferrer">
+          Hacker News
+        </a>
+        <button class="share-link copy-link" type="button" data-url={permalink}>
+          Copy link
+        </button>
       </div>
     </header>
     <div class:list={['post-body', { 'has-toc': showToc }]}>
@@ -92,7 +108,9 @@ const shareHN = `https://news.ycombinator.com/submitlink?t=${encodeURIComponent(
           await navigator.clipboard.writeText(btn.dataset.url);
           const label = btn.textContent;
           btn.textContent = 'Copied';
-          setTimeout(() => { btn.textContent = label; }, 1600);
+          setTimeout(() => {
+            btn.textContent = label;
+          }, 1600);
         } catch {
           btn.textContent = 'Copy failed';
         }

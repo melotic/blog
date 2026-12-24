@@ -4,7 +4,7 @@ export type Post = CollectionEntry<'posts'>;
 
 export async function getPublishedPosts(): Promise<Post[]> {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return posts.toSorted((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
 // Old WordPress/Hugo permalinks (frontmatter `url`) keep working at the same path.
@@ -55,7 +55,10 @@ export function isoDate(date: Date): string {
 }
 
 export function tagSlug(tag: string): string {
-  return tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return tag
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 }
 
 export function collectTags(posts: Post[]): { tag: string; slug: string; count: number }[] {
@@ -65,5 +68,5 @@ export function collectTags(posts: Post[]): { tag: string; slug: string; count: 
   }
   return [...counts.entries()]
     .map(([tag, count]) => ({ tag, slug: tagSlug(tag), count }))
-    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+    .toSorted((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }

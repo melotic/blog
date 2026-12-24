@@ -18,6 +18,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Lint JS/TS (oxlint)
+        run: npx oxlint --deny-warnings --format=github
+      - name: Lint CSS (stylelint)
+        run: npx stylelint "src/**/*.css" --formatter github
+      - name: Format check (oxfmt)
+        shell: bash
+        run: |
+          files=$(npx oxfmt --list-different . || true)
+          if [ -n "$files" ]; then
+            while IFS= read -r f; do
+              echo "::error file=${f#./},line=1,col=1::Not formatted by oxfmt. Run npm run format:write."
+            done <<< "$files"
+            exit 1
+          fi
       - run: npm run check
       - run: npm run build
       - run: npm run budget

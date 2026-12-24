@@ -20,13 +20,17 @@ const tags = collectTags(posts);
 <BaseLayout>
   <div class="wrap">
     <section class="hero">
-      <h1>melotic's <span class="accent">blog</span></h1>
+      <h1>
+        melotic's <span class="accent">blog</span>
+      </h1>
       <p class="tagline">i like breaking software</p>
     </section>
 
     {featured && (
       <article class="featured">
-        <h2><a href={`/${postPath(featured)}/`}>{featured.data.title}</a></h2>
+        <h2>
+          <a href={`/${postPath(featured)}/`}>{featured.data.title}</a>
+        </h2>
         <p class="featured-excerpt">{excerpt(featured, 240)}</p>
         <div class="featured-meta">
           <span class="meta-item">
@@ -35,10 +39,16 @@ const tags = collectTags(posts);
           <span class="meta-item">{readingTime(featured)} min read</span>
           <ul class="tag-row" aria-label="Tags">
             {featured.data.tags.map((tag) => (
-              <li><a class="tag" href={`/tags/${tagSlug(tag)}/`}>{tag}</a></li>
+              <li>
+                <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
+                  {tag}
+                </a>
+              </li>
             ))}
           </ul>
-          <a class="read-more" href={`/${postPath(featured)}/`}>Read note →</a>
+          <a class="read-more" href={`/${postPath(featured)}/`}>
+            Read note →
+          </a>
         </div>
       </article>
     )}
@@ -48,7 +58,11 @@ const tags = collectTags(posts);
         <span class="strip-label">Tags</span>
         <ul class="tag-row">
           {tags.map((t) => (
-            <li><a class="tag" href={`/tags/${t.slug}/`}>{t.tag} <span class="count">{t.count}</span></a></li>
+            <li>
+              <a class="tag" href={`/tags/${t.slug}/`}>
+                {t.tag} <span class="count">{t.count}</span>
+              </a>
+            </li>
           ))}
         </ul>
       </nav>

@@ -26,9 +26,13 @@ const { name, posts } = Astro.props;
 <BaseLayout title={`#${name}`} description={`Posts tagged ${name} on melotic's blog.`}>
   <div class="wrap">
     <header class="page-head">
-      <p class="page-kicker"><a href="/tags/">← All tags</a></p>
+      <p class="page-kicker">
+        <a href="/tags/">← All tags</a>
+      </p>
       <h1>#{name}</h1>
-      <p>{posts.length} {posts.length === 1 ? 'note' : 'notes'}.</p>
+      <p>
+        {posts.length} {posts.length === 1 ? 'note' : 'notes'}.
+      </p>
     </header>
     <PostList posts={posts} />
   </div>

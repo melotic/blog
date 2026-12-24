@@ -6,13 +6,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <div class="wrap">
     <header class="page-head page-head-search">
       <h1>Search</h1>
-      <form class="search-form" role="search" onsubmit="return false">
-        <label class="sr-only" for="search-input">Search notes</label>
-        <input id="search-input" class="search-input" type="search" name="q" placeholder="search notes, tags, code…" autocomplete="off" />
+      <form class="search-form" role="search" onsubmit="return false;">
+        <label class="sr-only" for="search-input">
+          Search notes
+        </label>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          name="q"
+          placeholder="search notes, tags, code…"
+          autocomplete="off"
+        />
       </form>
-      <p id="search-status" class="search-status">Type to search.</p>
+      <p id="search-status" class="search-status">
+        Type to search.
+      </p>
     </header>
-    <noscript><p class="search-status">Search needs JavaScript. You can still <a href="/archives/">browse the archive</a>.</p></noscript>
+    <noscript>
+      <p class="search-status">
+        Search needs JavaScript. You can still <a href="/archives/">browse the archive</a>.
+      </p>
+    </noscript>
     <ol id="search-results" class="post-list search-results"></ol>
   </div>
   <script is:inline>
@@ -39,7 +54,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         return loading;
       };
 
-      const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      // oxlint-disable-next-line unicorn/consistent-function-scoping
+      const escapeHtml = (s) =>
+        s.replace(
+          /[&<>"']/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+        );
 
       const render = (query, posts) => {
         list.innerHTML = '';
@@ -63,9 +83,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             return { p, score };
           })
           .filter((h) => h.score > 0)
-          .sort((a, b) => b.score - a.score || b.p.date.localeCompare(a.p.date));
+          .toSorted((a, b) => b.score - a.score || b.p.date.localeCompare(a.p.date));
 
-        status.textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'} for “${query.trim()}”` : `No results for “${query.trim()}”`;
+        status.textContent = hits.length
+          ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'} for “${query.trim()}”`
+          : `No results for “${query.trim()}”`;
         for (const { p } of hits) {
           const li = document.createElement('li');
           li.innerHTML =
@@ -73,7 +95,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             `<time class="row-date">${escapeHtml(new Date(p.date + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }))}</time>` +
             `<div class="row-main"><h2 class="row-title"><a href="${escapeHtml(p.url)}">${escapeHtml(p.title)}</a></h2>` +
             `<p class="row-excerpt">${escapeHtml(p.excerpt)}</p>` +
-            (p.tags.length ? `<ul class="tag-row">${p.tags.map((t) => `<li><a class="tag" href="/tags/${escapeHtml(t.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}/">${escapeHtml(t)}</a></li>`).join('')}</ul>` : '') +
+            (p.tags.length
+              ? `<ul class="tag-row">${p.tags.map((t) => `<li><a class="tag" href="/tags/${escapeHtml(t.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}/">${escapeHtml(t)}</a></li>`).join('')}</ul>`
+              : '') +
             `</div></article>`;
           list.appendChild(li);
         }

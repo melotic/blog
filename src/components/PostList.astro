@@ -14,7 +14,9 @@ const { posts, showExcerpt = true } = Astro.props;
   {posts.map((post) => (
     <li>
       <article class="post-row">
-        <time class="row-date" datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+        <time class="row-date" datetime={isoDate(post.data.date)}>
+          {formatDate(post.data.date)}
+        </time>
         <div class="row-main">
           <h2 class="row-title">
             <a href={`/${postPath(post)}/`}>{post.data.title}</a>
@@ -23,7 +25,11 @@ const { posts, showExcerpt = true } = Astro.props;
           {post.data.tags.length > 0 && (
             <ul class="tag-row" aria-label="Tags">
               {post.data.tags.map((tag) => (
-                <li><a class="tag" href={`/tags/${tagSlug(tag)}/`}>{tag}</a></li>
+                <li>
+                  <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
+                    {tag}
+                  </a>
+                </li>
               ))}
             </ul>
           )}
