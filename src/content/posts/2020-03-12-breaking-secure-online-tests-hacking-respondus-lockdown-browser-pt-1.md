@@ -4,6 +4,7 @@ author: Justin
 date: 2020-03-12T17:18:45+00:00
 url: /2020/03/breaking-secure-online-tests-hacking-respondus-lockdown-browser-pt-1/
 draft: false
+tags: ["security", "reverse-engineering", "windows"]
 ---
 _If you want to skip right to the code, it&#8217;s available on GitHub:_ <https://github.com/melotic/ThreateningYeti> 
 
@@ -46,7 +47,7 @@ I wanted to see how Lockdown was using these APIs, and annotating the structure 
 
 Sure enough, I found one.
 
-``` C
+```c
 BOOL __usercall ldb::KillBlacklistedProcess@<eax>(DWORD dwProcessId@<ecx>, int show_msgbox@<edx>, char *a3, char *processName, int *errorStatus)
 {
   DWORD pid; // edi
@@ -130,7 +131,7 @@ I determined their encryption to be blowfish based on [findcrypt-yara][1], an ID
 
 With this information, I&#8217;ve written a quick and dirty python script to automatically dump the decrypted RBINARY resource and create a nice C array to import into our tool. 
 
-``` python
+```python
 import pefile
 import blowfish
 import sys
@@ -205,7 +206,7 @@ print(to_c_array(blacklisted) + "\n")
 
 Running this script gives an output similar to this. I&#8217;ve truncated the full results of the array for brevity.
 
-```
+```powershell
 PS E:\melotic\Documents\ld_ida\scripts> python .\decrypt_rsrc.py 'C:\Program Files (x86)\Respondus\LockDown Browser\LockDownBrowser.exe'
 [*] Loading Lockdown PE File
 [*] Found RBINARY resource, size=274876 offset=2567544
@@ -220,7 +221,7 @@ char blacklisted_exe[] = {
 
 With these processes, we can now hide all of the banned processes from Lockdown. We want to fully hide these processes. Under the hood, `EnumProcess`is a wrapper over `NtQuerySystemInformation`. So we can hook this function, and mask our blacklisted processes from Lockdown. Heres our hooked `NtQuerySystemInformation`
 
-``` C
+```c
 NTSTATUS WINAPI ty::hooks::nt_query_system_information(
     SYSTEM_INFORMATION_CLASS SystemInformationClass,
     PVOID SystemInformation,

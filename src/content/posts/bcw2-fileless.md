@@ -2,6 +2,7 @@
 title: "Best Cyber Warrior 22 - Fileless Writeup"
 date: 2022-10-19T18:47:54-04:00
 author: Justin
+tags: ["ctf", "malware", "reverse-engineering", "windows"]
 ---
 
 # Best Cyber Warrior '22 CTF

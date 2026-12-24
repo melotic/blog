@@ -28,6 +28,6 @@ export default defineConfig({
       remarkPlugins: [remarkMath],
       rehypePlugins: [rehypeKatex, rehypeLazyImages],
     }),
-    shikiConfig: { theme: 'github-dark', wrap: true },
+    shikiConfig: { theme: 'github-dark-high-contrast', wrap: true },
   },
 });

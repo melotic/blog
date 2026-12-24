@@ -8,6 +8,8 @@ import {
   readingTime,
   isoDate,
   formatDate,
+  excerpt,
+  tagSlug,
 } from '../lib/posts';
 
 export async function getStaticPaths() {
@@ -22,7 +24,12 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 const showToc = toc.length >= 3 && post.data.showtoc !== false && post.data.ShowToc !== false;
-const description = post.data.description ?? `${post.data.title} by ${post.data.author}`;
+const description = post.data.description ?? excerpt(post, 155);
+const permalink = new URL(`/${postPath(post)}/`, Astro.site).href;
+const shareX = `https://x.com/intent/tweet/?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(permalink)}`;
+const shareLinkedIn = `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(permalink)}&title=${encodeURIComponent(post.data.title)}`;
+const shareReddit = `https://www.reddit.com/submit?url=${encodeURIComponent(permalink)}&title=${encodeURIComponent(post.data.title)}`;
+const shareHN = `https://news.ycombinator.com/submitlink?t=${encodeURIComponent(post.data.title)}&u=${encodeURIComponent(permalink)}`;
 ---
 
 <BaseLayout
@@ -35,11 +42,26 @@ const description = post.data.description ?? `${post.data.title} by ${post.data.
     <header class="post-header">
       <a class="back" href="/archives/">← Archive</a>
       <h1>{post.data.title}</h1>
-      <p class="post-meta">
+      <div class="post-meta">
         <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
         <span>{readingTime(post)} min read</span>
         <span>{post.data.author}</span>
-      </p>
+        {post.data.tags.length > 0 && (
+          <ul class="tag-row" aria-label="Tags">
+            {post.data.tags.map((tag) => (
+              <li><a class="tag" href={`/tags/${tagSlug(tag)}/`}>{tag}</a></li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div class="share-row">
+        <span class="strip-label">Share</span>
+        <a class="share-link" href={shareX} target="_blank" rel="noopener noreferrer">X</a>
+        <a class="share-link" href={shareLinkedIn} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="share-link" href={shareReddit} target="_blank" rel="noopener noreferrer">Reddit</a>
+        <a class="share-link" href={shareHN} target="_blank" rel="noopener noreferrer">Hacker News</a>
+        <button class="share-link copy-link" type="button" data-url={permalink}>Copy link</button>
+      </div>
     </header>
     <div class:list={['post-body', { 'has-toc': showToc }]}>
       {showToc && (
@@ -61,4 +83,20 @@ const description = post.data.description ?? `${post.data.title} by ${post.data.
       </div>
     </div>
   </article>
+  <script is:inline>
+    (() => {
+      const btn = document.querySelector('.copy-link');
+      if (!btn) return;
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.url);
+          const label = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = label; }, 1600);
+        } catch {
+          btn.textContent = 'Copy failed';
+        }
+      });
+    })();
+  </script>
 </BaseLayout>

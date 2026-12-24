@@ -44,6 +44,11 @@ if (cssGz > MAX_CSS_GZ) failures.push(`CSS is ${cssGz}B gzipped total (budget ${
 const required = [
   'index.html',
   'archives/index.html',
+  'tags/index.html',
+  'tags/security/index.html',
+  'search/index.html',
+  'search-index.json',
+  'og.png',
   '404.html',
   'rss.xml',
   'sitemap-index.xml',
@@ -56,12 +61,21 @@ for (const file of required) {
   if (!existsSync(join(DIST, file))) failures.push(`missing required output: ${file}`);
 }
 
+const searchIndex = join(DIST, 'search-index.json');
+if (existsSync(searchIndex) && gz(searchIndex) > 25 * 1024) {
+  failures.push(`search-index.json is ${gz(searchIndex)}B gzipped (budget ${25 * 1024}B)`);
+}
+
 // Old Hugo/WordPress routes that no longer have a page must keep redirecting.
 const config = JSON.parse(readFileSync(join(DIST, 'staticwebapp.config.json'), 'utf8'));
 const routes = config.routes ?? [];
-for (const old of ['/posts', '/posts/', '/search/', '/categories/', '/tags/', '/index.xml']) {
+for (const old of ['/posts', '/posts/', '/categories', '/categories/', '/index.xml']) {
   const match = routes.find((r) => r.route === old && (r.statusCode === 301 || r.statusCode === 302));
   if (!match) failures.push(`no 30x redirect for old route ${old}`);
+}
+// Real pages must not be shadowed by redirects.
+for (const live of ['/tags', '/tags/', '/search', '/search/']) {
+  if (routes.some((r) => r.route === live)) failures.push(`redirect shadows live page: ${live}`);
 }
 // No draft posts in the built output.
 if (files.some((f) => f.includes('ntlm-relay-attacks'))) failures.push('draft post leaked into dist/');

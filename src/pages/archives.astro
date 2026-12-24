@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPublishedPosts, postPath, readingTime, isoDate, formatDate } from '../lib/posts';
+import PostList from '../components/PostList.astro';
+import { getPublishedPosts } from '../lib/posts';
 
 const posts = await getPublishedPosts();
 ---
@@ -11,16 +12,6 @@ const posts = await getPublishedPosts();
       <h1>Archive</h1>
       <p>{posts.length} notes, newest first.</p>
     </header>
-    <ol class="post-list" style="margin-top: 1.5rem">
-      {posts.map((post) => (
-        <li>
-          <a class="post-row" href={`/${postPath(post)}/`}>
-            <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-            <span class="row-title">{post.data.title}</span>
-            <span class="row-read">{readingTime(post)} min</span>
-          </a>
-        </li>
-      ))}
-    </ol>
+    <PostList posts={posts} />
   </div>
 </BaseLayout>

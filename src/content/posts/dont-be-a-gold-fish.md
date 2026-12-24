@@ -4,6 +4,7 @@ date: 2026-02-13T09:46:39-06:00
 author: Justin
 math: true
 showtoc: false
+tags: ["essay", "reflection"]
 ---
 
 If you've watched _Ted Lasso_, there's this scene where one of the players, Sam,

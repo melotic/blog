@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Search" description="Search melotic's blog.">
+  <div class="wrap">
+    <header class="page-head page-head-search">
+      <h1>Search</h1>
+      <form class="search-form" role="search" onsubmit="return false">
+        <label class="sr-only" for="search-input">Search notes</label>
+        <input id="search-input" class="search-input" type="search" name="q" placeholder="search notes, tags, code…" autocomplete="off" />
+      </form>
+      <p id="search-status" class="search-status">Type to search.</p>
+    </header>
+    <noscript><p class="search-status">Search needs JavaScript. You can still <a href="/archives/">browse the archive</a>.</p></noscript>
+    <ol id="search-results" class="post-list search-results"></ol>
+  </div>
+  <script is:inline>
+    (() => {
+      const input = document.getElementById('search-input');
+      const status = document.getElementById('search-status');
+      const list = document.getElementById('search-results');
+      let index = null;
+      let loading = null;
+
+      const loadIndex = () => {
+        if (!loading) {
+          loading = fetch('/search-index.json')
+            .then((r) => r.json())
+            .then((data) => {
+              index = data;
+              return data;
+            })
+            .catch(() => {
+              status.textContent = 'Search index failed to load.';
+              return [];
+            });
+        }
+        return loading;
+      };
+
+      const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      const render = (query, posts) => {
+        list.innerHTML = '';
+        const q = query.trim().toLowerCase();
+        if (!q) {
+          status.textContent = 'Type to search.';
+          return;
+        }
+        const terms = q.split(/\s+/);
+        const hits = posts
+          .map((p) => {
+            const title = p.title.toLowerCase();
+            const tags = p.tags.join(' ').toLowerCase();
+            const content = p.content.toLowerCase();
+            let score = 0;
+            for (const term of terms) {
+              if (title.includes(term)) score += 5;
+              if (tags.includes(term)) score += 3;
+              if (content.includes(term)) score += 1;
+            }
+            return { p, score };
+          })
+          .filter((h) => h.score > 0)
+          .sort((a, b) => b.score - a.score || b.p.date.localeCompare(a.p.date));
+
+        status.textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'} for “${query.trim()}”` : `No results for “${query.trim()}”`;
+        for (const { p } of hits) {
+          const li = document.createElement('li');
+          li.innerHTML =
+            `<article class="post-row">` +
+            `<time class="row-date">${escapeHtml(new Date(p.date + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }))}</time>` +
+            `<div class="row-main"><h2 class="row-title"><a href="${escapeHtml(p.url)}">${escapeHtml(p.title)}</a></h2>` +
+            `<p class="row-excerpt">${escapeHtml(p.excerpt)}</p>` +
+            (p.tags.length ? `<ul class="tag-row">${p.tags.map((t) => `<li><a class="tag" href="/tags/${escapeHtml(t.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}/">${escapeHtml(t)}</a></li>`).join('')}</ul>` : '') +
+            `</div></article>`;
+          list.appendChild(li);
+        }
+      };
+
+      const run = async () => {
+        const query = input.value;
+        if (!query.trim()) {
+          render('', []);
+          return;
+        }
+        const posts = index || (await loadIndex());
+        render(query, posts);
+      };
+
+      input.addEventListener('input', run);
+      const params = new URLSearchParams(location.search);
+      if (params.get('q')) {
+        input.value = params.get('q');
+        run();
+      }
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPublishedPosts, tagSlug } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const bySlug = new Map<string, { name: string; posts: typeof posts }>();
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      const slug = tagSlug(tag);
+      const entry = bySlug.get(slug) ?? { name: tag, posts: [] };
+      entry.posts.push(post);
+      bySlug.set(slug, entry);
+    }
+  }
+  return [...bySlug.entries()].map(([slug, entry]) => ({
+    params: { tag: slug },
+    props: { name: entry.name, posts: entry.posts },
+  }));
+}
+
+const { name, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${name}`} description={`Posts tagged ${name} on melotic's blog.`}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="page-kicker"><a href="/tags/">← All tags</a></p>
+      <h1>#{name}</h1>
+      <p>{posts.length} {posts.length === 1 ? 'note' : 'notes'}.</p>
+    </header>
+    <PostList posts={posts} />
+  </div>
+</BaseLayout>
