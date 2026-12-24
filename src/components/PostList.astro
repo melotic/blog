@@ -1,0 +1,41 @@
+---
+import type { Post } from '../lib/posts';
+import { postPath, readingTime, isoDate, formatDate, excerpt, tagSlug } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  showExcerpt?: boolean;
+}
+
+const { posts, showExcerpt = true } = Astro.props;
+---
+
+<ol class="post-list">
+  {posts.map((post) => (
+    <li>
+      <article class="post-row">
+        <time class="row-date" datetime={isoDate(post.data.date)}>
+          {formatDate(post.data.date)}
+        </time>
+        <div class="row-main">
+          <h2 class="row-title">
+            <a href={`/${postPath(post)}/`}>{post.data.title}</a>
+          </h2>
+          {showExcerpt && <p class="row-excerpt">{excerpt(post)}</p>}
+          {post.data.tags.length > 0 && (
+            <ul class="tag-row" aria-label="Tags">
+              {post.data.tags.map((tag) => (
+                <li>
+                  <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
+                    {tag}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <span class="row-read">{readingTime(post)} min</span>
+      </article>
+    </li>
+  ))}
+</ol>

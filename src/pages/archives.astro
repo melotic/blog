@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title="Archive" description="Everything posted on melotic's blog.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Archive</h1>
+      <p>{posts.length} notes, newest first.</p>
+    </header>
+    <PostList posts={posts} />
+  </div>
+</BaseLayout>

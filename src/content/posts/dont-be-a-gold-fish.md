@@ -4,6 +4,7 @@ date: 2026-02-13T09:46:39-06:00
 author: Justin
 math: true
 showtoc: false
+tags: ["essay", "reflection"]
 ---
 
 If you've watched _Ted Lasso_, there's this scene where one of the players, Sam,
@@ -48,7 +49,9 @@ Most of us who carry this didn't choose it. Somewhere along the way, through
 whatever nature or nurture happened to shape us, we internalized a simple
 equation:
 
-$$\text{My worth} = \text{My performance}$$
+$$
+\text{My worth} = \text{My performance}
+$$
 
 Once that's tattooed on your brain, everything becomes high stakes. A small
 stumble at work isn't just a bad moment, it's evidence. You have one "rough"

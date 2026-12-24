@@ -1,0 +1,9 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "ignoreFiles": ["dist/**", "node_modules/**", "public/**", ".astro/**"],
+  "rules": {
+    "value-keyword-case": null,
+    "property-no-vendor-prefix": null,
+    "no-descending-specificity": null
+  }
+}

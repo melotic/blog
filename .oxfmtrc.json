@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "ignorePatterns": [
+    "dist/**",
+    "node_modules/**",
+    "public/**",
+    ".astro/**",
+    "src/content/**",
+    "package-lock.json"
+  ]
+}

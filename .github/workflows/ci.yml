@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint JS/TS (oxlint)
+        run: npx oxlint --deny-warnings --format=github
+      - name: Lint CSS (stylelint)
+        run: npx stylelint "src/**/*.css"
+      - name: Format check (oxfmt)
+        run: npx oxfmt --check .
+      - run: npm run check
+      - run: npm run build
