@@ -91,14 +91,7 @@ console.log(`js files: ${jsFiles.length}`);
 
 if (failures.length) {
   console.error('\nBudget/integrity check failed:');
-  for (const failure of failures) {
-    if (process.env.GITHUB_ACTIONS) {
-      console.log(
-        `::error title=Budget check::${failure.replaceAll('%', '%25').replaceAll('\n', '%0A')}`,
-      );
-    }
-    console.error(` - ${failure}`);
-  }
+  for (const failure of failures) console.error(` - ${failure}`);
   process.exit(1);
 }
 console.log('Budget/integrity check passed.');
