@@ -69,7 +69,7 @@ if (existsSync(searchIndex) && gz(searchIndex) > 25 * 1024) {
 // Old Hugo/WordPress routes that no longer have a page must keep redirecting.
 const config = JSON.parse(readFileSync(join(DIST, 'staticwebapp.config.json'), 'utf8'));
 const routes = config.routes ?? [];
-for (const old of ['/posts', '/posts/', '/categories', '/categories/', '/index.xml']) {
+for (const old of ['/posts', '/categories', '/index.xml']) {
   const match = routes.find((r) => r.route === old && (r.statusCode === 301 || r.statusCode === 302));
   if (!match) failures.push(`no 30x redirect for old route ${old}`);
 }

@@ -1,9 +1,7 @@
 {
   "routes": [
     { "route": "/posts", "redirect": "/archives/", "statusCode": 302 },
-    { "route": "/posts/", "redirect": "/archives/", "statusCode": 302 },
     { "route": "/categories", "redirect": "/tags/", "statusCode": 302 },
-    { "route": "/categories/", "redirect": "/tags/", "statusCode": 302 },
     { "route": "/index.xml", "redirect": "/rss.xml", "statusCode": 302 },
     { "route": "/sitemap.xml", "redirect": "/sitemap-index.xml", "statusCode": 302 },
     {
