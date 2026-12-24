@@ -554,6 +554,11 @@ main {
   border: 0;
 }
 
+/* Shiki's dim comment token (#6A737D) fails 4.5:1 on --code-bg. */
+.prose pre span[style*='#6A737D'] {
+  color: #b1bac4 !important;
+}
+
 .prose table {
   width: 100%;
   border-collapse: collapse;
