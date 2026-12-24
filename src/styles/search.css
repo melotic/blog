@@ -1,0 +1,45 @@
+/* Search */
+
+.page-head-search {
+  padding-bottom: 1.25rem;
+}
+
+.search-form {
+  margin-top: 1.5rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.65rem 0;
+  border: 0;
+  border-bottom: 2px solid var(--rule-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.search-input::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.75;
+}
+
+.search-input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.search-status {
+  margin: 1rem 0 0;
+  font-family: var(--display);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.search-results {
+  margin-top: 1.5rem;
+  min-height: 1px;
+}

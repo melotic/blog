@@ -1,0 +1,35 @@
+/* Page heads */
+
+.page-head {
+  padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.page-head h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw + 0.5rem, 4.75rem);
+  line-height: 0.98;
+}
+
+.page-head p {
+  margin: 0.9rem 0 0;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.page-head .page-kicker {
+  margin: 0 0 1rem;
+  font-family: var(--display);
+  font-style: normal;
+  font-size: 0.85rem;
+}
+
+:where(.page-head .page-kicker) a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+:where(.page-head .page-kicker) a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
