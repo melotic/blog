@@ -13,7 +13,7 @@ The recent outbreak of Coronavirus has many colleges and universities switching 
 
 If you&#8217;re a college student, you&#8217;ve more than likely had to use Respondus&#8217; Lockdown Browser, a software application that is essentially a _secure_ web browser. On launch, the web browser will navigate to your universities learning management system (Canvas, Blackboard, D2L, etc.)<figure class="wp-block-image size-large">
 
-![](/wp-content/uploads/2020/03/EiHN87o.jpg)
+![](/wp-content/uploads/2020/03/EiHN87o-1024x576.jpg)
 
 Lockdown Browser boasts itself as &#8220;the gold standard for securing online exams in classrooms or proctored environments&#8221;, and advertises these features:
 

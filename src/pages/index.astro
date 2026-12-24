@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedPosts, postPath, readingTime, isoDate, formatDate } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout>
+  <div class="wrap">
+    <section class="masthead">
+      <h1>melotic's blog</h1>
+      <p class="tagline">i like breaking software</p>
+    </section>
+    <section aria-label="Posts">
+      <div class="ledger-head">
+        <span>Date</span>
+        <span>Note</span>
+        <span>Read</span>
+      </div>
+      <ol class="post-list">
+        {posts.map((post) => (
+          <li>
+            <a class="post-row" href={`/${postPath(post)}/`}>
+              <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+              <span class="row-title">{post.data.title}</span>
+              <span class="row-read">{readingTime(post)} min</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</BaseLayout>

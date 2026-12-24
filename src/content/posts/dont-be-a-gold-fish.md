@@ -48,7 +48,9 @@ Most of us who carry this didn't choose it. Somewhere along the way, through
 whatever nature or nurture happened to shape us, we internalized a simple
 equation:
 
-$$\text{My worth} = \text{My performance}$$
+$$
+\text{My worth} = \text{My performance}
+$$
 
 Once that's tattooed on your brain, everything becomes high stakes. A small
 stumble at work isn't just a bad moment, it's evidence. You have one "rough"

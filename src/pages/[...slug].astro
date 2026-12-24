@@ -1,0 +1,64 @@
+---
+import 'katex/dist/katex.min.css';
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  getPublishedPosts,
+  postPath,
+  readingTime,
+  isoDate,
+  formatDate,
+} from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: postPath(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const showToc = toc.length >= 3 && post.data.showtoc !== false && post.data.ShowToc !== false;
+const description = post.data.description ?? `${post.data.title} by ${post.data.author}`;
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={description}
+  type="article"
+  published={post.data.date}
+>
+  <article class="wrap">
+    <header class="post-header">
+      <a class="back" href="/archives/">← Archive</a>
+      <h1>{post.data.title}</h1>
+      <p class="post-meta">
+        <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+        <span>{readingTime(post)} min read</span>
+        <span>{post.data.author}</span>
+      </p>
+    </header>
+    <div class:list={['post-body', { 'has-toc': showToc }]}>
+      {showToc && (
+        <aside class="toc" aria-label="Contents">
+          <details open={post.data.tocopen !== false && post.data.TocOpen !== false}>
+            <summary>Contents</summary>
+            <ol>
+              {toc.map((h) => (
+                <li class={`depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        </aside>
+      )}
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
