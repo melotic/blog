@@ -1,4 +1,4 @@
-name: Azure Static Web Apps CI/CD
+name: CI/CD
 
 on:
   push:
@@ -21,6 +21,13 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      - name: Lint JS/TS (oxlint)
+        run: npx oxlint --deny-warnings --format=github
+      - name: Lint CSS (stylelint)
+        run: npx stylelint "src/**/*.css"
+      - name: Format check (oxfmt)
+        run: npx oxfmt --check .
+      - run: npm run check
       - run: npm run build
       - name: Build And Deploy
         id: builddeploy
