@@ -12,7 +12,6 @@
     "lint:css": "stylelint \"src/**/*.css\"",
     "format": "oxfmt --check .",
     "format:write": "oxfmt .",
-    "budget": "node scripts/check-budget.mjs",
     "astro": "astro"
   },
   "dependencies": {
