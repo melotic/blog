@@ -40,12 +40,12 @@ const shareHN = `https://news.ycombinator.com/submitlink?t=${encodeURIComponent(
   type="article"
   published={post.data.date}
 >
-  <article class="wrap">
+  <article class="wrap" data-pagefind-meta={`date:${isoDate(post.data.date)}`}>
     <header class="post-header">
       <a class="back" href="/archives/">
         ← Archive
       </a>
-      <h1>{post.data.title}</h1>
+      <h1 data-pagefind-meta="title">{post.data.title}</h1>
       <div class="post-meta">
         <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
         <span>{readingTime(post)} min read</span>
@@ -96,7 +96,7 @@ const shareHN = `https://news.ycombinator.com/submitlink?t=${encodeURIComponent(
           </details>
         </aside>
       )}
-      <div class="prose">
+      <div class="prose" data-pagefind-body>
         <Content />
       </div>
     </div>

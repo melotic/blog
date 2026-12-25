@@ -5,6 +5,8 @@ import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
+import pagefind from 'astro-pagefind';
+
 // Lazy-load markdown images so long writeups don't block first paint.
 function rehypeLazyImages() {
   /** @param {any} node */
@@ -21,7 +23,7 @@ function rehypeLazyImages() {
 // https://astro.build/config
 export default defineConfig({
   site: 'https://melotic.xyz',
-  integrations: [sitemap()],
+  integrations: [sitemap(), pagefind()],
   markdown: {
     // Astro 7 defaults to Sätteri; unified keeps the remark/rehype plugins (KaTeX).
     processor: unified({

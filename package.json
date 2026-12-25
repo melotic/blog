@@ -21,6 +21,7 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/source-serif-4": "^5.3.2",
     "astro": "^7.5.3",
+    "astro-pagefind": "^2.0.1",
     "katex": "^0.19.1",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0"
