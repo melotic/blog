@@ -38,82 +38,90 @@ import '../styles/search.css';
       const input = document.getElementById('search-input');
       const status = document.getElementById('search-status');
       const list = document.getElementById('search-results');
-      let index = null;
-      let loading = null;
+      let pagefindPromise = null;
+      let requestId = 0;
 
-      const loadIndex = () => {
-        if (!loading) {
-          loading = fetch('/search-index.json')
-            .then((r) => r.json())
-            .then((data) => {
-              index = data;
-              return data;
+      const loadPagefind = () => {
+        if (!pagefindPromise) {
+          pagefindPromise = import('/pagefind/pagefind.js')
+            .then(async (pagefind) => {
+              await pagefind.options({ excerptLength: 24 });
+              return pagefind;
             })
-            .catch(() => {
-              status.textContent = 'Search index failed to load.';
-              return [];
+            .catch((error) => {
+              pagefindPromise = null;
+              throw error;
             });
         }
-        return loading;
+        return pagefindPromise;
       };
 
-      // oxlint-disable-next-line unicorn/consistent-function-scoping
-      const escapeHtml = (s) =>
-        s.replace(
-          /[&<>"']/g,
-          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
-        );
-
-      const render = (query, posts) => {
-        list.innerHTML = '';
-        const q = query.trim().toLowerCase();
-        if (!q) {
-          status.textContent = 'Type to search.';
+      const render = (query, total, results) => {
+        list.replaceChildren();
+        if (total === 0) {
+          status.textContent = `No results for “${query}”`;
           return;
         }
-        const terms = q.split(/\s+/);
-        const hits = posts
-          .map((p) => {
-            const title = p.title.toLowerCase();
-            const tags = p.tags.join(' ').toLowerCase();
-            const content = p.content.toLowerCase();
-            let score = 0;
-            for (const term of terms) {
-              if (title.includes(term)) score += 5;
-              if (tags.includes(term)) score += 3;
-              if (content.includes(term)) score += 1;
-            }
-            return { p, score };
-          })
-          .filter((h) => h.score > 0)
-          .toSorted((a, b) => b.score - a.score || b.p.date.localeCompare(a.p.date));
-
-        status.textContent = hits.length
-          ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'} for “${query.trim()}”`
-          : `No results for “${query.trim()}”`;
-        for (const { p } of hits) {
+        status.textContent = `${total} ${total === 1 ? 'result' : 'results'} for “${query}”`;
+        for (const item of results) {
           const li = document.createElement('li');
-          li.innerHTML =
-            `<article class="post-row">` +
-            `<time class="row-date">${escapeHtml(new Date(p.date + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }))}</time>` +
-            `<div class="row-main"><h2 class="row-title"><a href="${escapeHtml(p.url)}">${escapeHtml(p.title)}</a></h2>` +
-            `<p class="row-excerpt">${escapeHtml(p.excerpt)}</p>` +
-            (p.tags.length
-              ? `<ul class="tag-row">${p.tags.map((t) => `<li><a class="tag" href="/tags/${escapeHtml(t.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}/">${escapeHtml(t)}</a></li>`).join('')}</ul>`
-              : '') +
-            `</div></article>`;
-          list.appendChild(li);
+          const article = document.createElement('article');
+          article.className = 'post-row';
+
+          const time = document.createElement('time');
+          time.className = 'row-date';
+          time.textContent = item.meta.date
+            ? new Date(`${item.meta.date}T00:00:00Z`).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                timeZone: 'UTC',
+              })
+            : '';
+
+          const main = document.createElement('div');
+          main.className = 'row-main';
+
+          const title = document.createElement('h2');
+          title.className = 'row-title';
+          const link = document.createElement('a');
+          link.href = item.url;
+          link.textContent = item.meta.title || item.url;
+          title.append(link);
+
+          const excerpt = document.createElement('p');
+          excerpt.className = 'row-excerpt';
+          excerpt.innerHTML = item.excerpt;
+
+          main.append(title, excerpt);
+          article.append(time, main);
+          li.append(article);
+          list.append(li);
         }
       };
 
       const run = async () => {
-        const query = input.value;
-        if (!query.trim()) {
-          render('', []);
+        const query = input.value.trim();
+        const id = ++requestId;
+        if (!query) {
+          list.replaceChildren();
+          status.textContent = 'Type to search.';
           return;
         }
-        const posts = index || (await loadIndex());
-        render(query, posts);
+        status.textContent = 'Searching…';
+        try {
+          const pagefind = await loadPagefind();
+          const search = await pagefind.search(query);
+          if (id !== requestId) return;
+          const results = await Promise.all(
+            search.results.slice(0, 20).map((result) => result.data()),
+          );
+          if (id !== requestId) return;
+          render(query, search.results.length, results);
+        } catch {
+          if (id !== requestId) return;
+          status.textContent = 'Search failed to load.';
+        }
       };
 
       input.addEventListener('input', run);

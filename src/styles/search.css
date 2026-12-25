@@ -43,3 +43,10 @@
   margin-top: 1.5rem;
   min-height: 1px;
 }
+
+.search-results mark {
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0 0.14em;
+  border-radius: 2px;
+}
