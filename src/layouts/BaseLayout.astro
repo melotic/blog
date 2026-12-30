@@ -8,6 +8,7 @@ interface Props {
   description?: string;
   type?: 'website' | 'article';
   published?: Date;
+  replay?: boolean;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   description = 'i like breaking software',
   type = 'website',
   published,
+  replay = false,
 } = Astro.props;
 
 const siteName = "melotic's blog";
@@ -56,15 +58,29 @@ const release = import.meta.env.PUBLIC_RELEASE ?? 'dev';
     <meta name="twitter:image" content={ogImage} />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {analyticsId && (
-      <script
-        is:inline
-        defer
-        src="https://analytics.melotic.dev/script.js"
-        data-website-id={analyticsId}
-        data-errors="true"
-        data-release={release}
-        data-environment="production"
-      />
+      <>
+        <script
+          is:inline
+          defer
+          src="https://stats.melotic.dev/script.js"
+          data-website-id={analyticsId}
+          data-domains="melotic.xyz"
+          data-performance="true"
+          data-errors="true"
+          data-release={release}
+          data-environment="production"
+          data-exclude-search="true"
+          data-exclude-hash="true"
+        />
+        {replay && (
+          <script
+            is:inline
+            defer
+            src="https://stats.melotic.dev/recorder.js"
+            data-website-id={analyticsId}
+          />
+        )}
+      </>
     )}
     <script is:inline>
       (() => {

@@ -39,6 +39,7 @@ const shareHN = `https://news.ycombinator.com/submitlink?t=${encodeURIComponent(
   description={description}
   type="article"
   published={post.data.date}
+  replay
 >
   <article class="wrap" data-pagefind-meta={`date:${isoDate(post.data.date)}`}>
     <header class="post-header">
@@ -110,6 +111,7 @@ const shareHN = `https://news.ycombinator.com/submitlink?t=${encodeURIComponent(
           await navigator.clipboard.writeText(btn.dataset.url);
           const label = btn.textContent;
           btn.textContent = 'Copied';
+          window.umami?.track('copy-link');
           setTimeout(() => {
             btn.textContent = label;
           }, 1600);
@@ -117,6 +119,46 @@ const shareHN = `https://news.ycombinator.com/submitlink?t=${encodeURIComponent(
           btn.textContent = 'Copy failed';
         }
       });
+    })();
+  </script>
+  <script is:inline>
+    (() => {
+      const prose = document.querySelector('.prose');
+      if (!prose) return;
+      const started = Date.now();
+      const sent = new Set();
+      const marks = [25, 50, 75, 100];
+      const check = () => {
+        // Skip until the deferred Umami tracker has defined window.umami.
+        if (!window.umami) return;
+        const rect = prose.getBoundingClientRect();
+        const top = rect.top + window.scrollY;
+        const seen = window.scrollY + window.innerHeight + 1 - top;
+        const percent = Math.min(100, Math.max(0, (seen / rect.height) * 100));
+        for (const depth of marks) {
+          if (percent >= depth && !sent.has(depth)) {
+            sent.add(depth);
+            window.umami.track('post-read', {
+              depth,
+              seconds: Math.round((Date.now() - started) / 1000),
+            });
+          }
+        }
+        if (sent.size === marks.length) {
+          window.removeEventListener('scroll', check);
+          window.removeEventListener('resize', check);
+        }
+      };
+      window.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check, { passive: true });
+      window.addEventListener('load', check, { once: true });
+      check();
+
+      for (const a of prose.querySelectorAll('a[href^="http"]')) {
+        if (a.host === location.host || a.hasAttribute('data-umami-event')) continue;
+        a.setAttribute('data-umami-event', 'outbound-link-click');
+        a.setAttribute('data-umami-event-url', a.href);
+      }
     })();
   </script>
 </BaseLayout>
