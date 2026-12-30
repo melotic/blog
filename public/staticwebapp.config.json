@@ -1,4 +1,7 @@
 {
+  "globalHeaders": {
+    "content-security-policy": "frame-ancestors 'self' https://stats.melotic.dev"
+  },
   "routes": [
     { "route": "/posts", "redirect": "/archives/", "statusCode": 302 },
     { "route": "/categories", "redirect": "/tags/", "statusCode": 302 },
